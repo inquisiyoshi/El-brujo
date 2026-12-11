@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101411">
+  <title>The Witcher: Legacy of the Schools — Prototype 0.1</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main id="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="wolf-mark">ᛟ</span><div><strong>LEGACY OF THE SCHOOLS</strong><small>PROTOTYPE 0.1 · FAN PROJECT</small></div></div>
+      <div class="top-actions">
+        <button id="save-btn" class="small-btn">Guardar</button>
+        <button id="help-btn" class="small-btn">Controles</button>
+      </div>
+    </header>
+
+    <section id="game-stage">
+      <canvas id="game" width="960" height="600" aria-label="Mundo del juego"></canvas>
+
+      <div id="hud" class="hidden">
+        <div class="hud-left">
+          <div class="character-name" id="hud-name">Brujo</div>
+          <div class="bar-row"><span>PV</span><div class="bar"><i id="health-fill"></i></div><b id="health-text">100/100</b></div>
+          <div class="bar-row"><span>ENERGÍA</span><div class="bar stamina"><i id="stamina-fill"></i></div><b id="stamina-text">100/100</b></div>
+          <div class="school-tag" id="hud-school">Escuela del Lobo</div>
+        </div>
+        <div class="quest-box"><small>CONTRATO ACTIVO</small><strong id="quest-title">Rumores en Valdombra</strong><span id="quest-progress">Habla con Alda, la aldeana.</span></div>
+        <div class="hud-right">
+          <div class="medallion">ᛟ</div>
+          <div><small>SEÑAL SELECCIONADA</small><strong id="sign-name">Aard</strong><small>1–5 para cambiar</small></div>
+        </div>
+        <div id="interaction-hint">E · Interactuar</div>
+      </div>
+
+      <div id="start-screen" class="overlay">
+        <div class="title-card">
+          <div class="eyebrow">UNA ÉPOCA ALTERNATIVA · EL CONTINENTE</div>
+          <h1>THE WITCHER<br><em>LEGACY OF THE SCHOOLS</em></h1>
+          <p>Las escuelas se debilitan. Los viejos caminos se olvidan.<br>Pero los monstruos nunca desaparecieron.</p>
+          <button id="new-game" class="primary-btn">Comenzar nueva partida</button>
+          <button id="continue-game" class="secondary-btn">Continuar partida</button>
+          <div class="disclaimer">Proyecto fan-made no oficial. Sin afiliación con CD PROJEKT RED.</div>
+        </div>
+      </div>
+
+      <div id="creator-screen" class="overlay hidden">
+        <div class="panel creator-panel">
+          <div class="eyebrow">EL CAMINO COMIENZA</div>
+          <h2>Forja tu identidad</h2>
+          <label>Nombre del brujo<input id="player-name" maxlength="18" value="Letho" placeholder="Nombre"></label>
+          <label>Escuela
+            <select id="school-select">
+              <option value="wolf">Escuela del Lobo</option>
+              <option value="cat">Escuela del Gato</option>
+              <option value="bear">Escuela del Oso</option>
+              <option value="griffin">Escuela del Grifo</option>
+              <option value="viper">Escuela de la Víbora</option>
+              <option value="manticore">Escuela de la Mantícora</option>
+            </select>
+          </label>
+          <div id="school-description" class="school-description">Equilibrio entre espada, señales y adaptación.</div>
+          <div class="creator-actions"><button id="back-start" class="secondary-btn">Volver</button><button id="create-player" class="primary-btn">Entrar al Continente</button></div>
+        </div>
+      </div>
+
+      <div id="dialogue" class="dialogue hidden">
+        <div class="speaker" id="speaker">Alda</div>
+        <p id="dialogue-text"></p>
+        <button id="dialogue-next" class="primary-btn">Continuar</button>
+      </div>
+
+      <div id="help-panel" class="floating-panel hidden">
+        <button class="close-btn" id="close-help">×</button>
+        <h3>Controles</h3>
+        <p><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> Moverse</p>
+        <p><kbd>Espacio</kbd> Ataque con espada</p>
+        <p><kbd>1–5</kbd> Cambiar señal · <kbd>Q</kbd> Lanzar señal</p>
+        <p><kbd>E</kbd> Hablar / interactuar</p>
+        <p>En celular: usa la cruceta y los botones de acción.</p>
+      </div>
+
+      <div id="mobile-controls" class="hidden">
+        <div class="dpad">
+          <button data-move="up">▲</button>
+          <div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div>
+        </div>
+        <div class="mobile-actions"><button id="mobile-interact">E</button><button id="mobile-sign">Q</button><button id="mobile-attack" class="attack-btn">⚔</button></div>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+    </section>
+    <footer class="footer"><span>VALDOMBRA · TIERRAS FRONTERIZAS</span><span>Una historia nueva en un mundo conocido</span></footer>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
